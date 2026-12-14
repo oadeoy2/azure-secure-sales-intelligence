@@ -1,0 +1,8 @@
+# Private copies supply the existing verified account/group/subscription/tenant.
+# This example contains no real identifiers. Do not initialize before approval:
+# azurerm backend initialization may create a new empty remote state object.
+resource_group_name  = "rg-state-example"
+storage_account_name = "stateexample001"
+subscription_id      = "00000000-0000-0000-0000-000000000000"
+tenant_id            = "00000000-0000-0000-0000-000000000001"
+# container_name=lab-state and key=ingestion.tfstate are fixed in main.tf.

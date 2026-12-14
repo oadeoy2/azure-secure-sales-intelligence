@@ -1,0 +1,7 @@
+subscription_id            = "REPLACE_WITH_APPROVED_SUBSCRIPTION_ID"
+log_analytics_workspace_id = "REPLACE_WITH_LAB_WORKSPACE_RESOURCE_ID"
+resource_group_id          = "REPLACE_WITH_LAB_RESOURCE_GROUP_ID"
+# Enabling any feature requires separate human approval for Azure writes.
+enable_sentinel           = false
+enable_activity_export    = false
+enable_policy_assignments = false

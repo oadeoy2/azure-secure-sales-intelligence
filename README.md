@@ -2,11 +2,11 @@
 
 **Azure | Terraform | DevSecOps | Microsoft Sentinel | Observability | Data Engineering | AI**
 
-An end-to-end reference implementation of a secure, observable sales intelligence platform. Synthetic sales events travel through governed ingestion, data-quality controls, lake analytics, and a small SQL serving layer to generate evidence-grounded business reports. Infrastructure, access, policy, detection, and operations are managed as one platform.
+A reference platform being built to turn synthetic sales events into auditable business reports. The target architecture connects governed ingestion, data-quality controls, lake analytics and SQL serving with infrastructure delivery, security detection and operations.
 
-> **Current status: architecture and Codex engineering scaffold.** Each capability will be marked implemented and verified only after its code and deployment evidence are available. No cloud deployment is represented as complete yet.
+> **Phase 1: CLOSED for bounded lab acceptance. Phase 2: Implemented / locally tested; not deployed in Azure.** The [Phase 1 acceptance report](evidence/phase-01/ACCEPTANCE.md) records verified foundation, federated access and AzureActivity arrival, with accepted lab exceptions and residual limitations. [Phase 2 evidence](evidence/phase-02/README.md) records local tests and a prospective Capture-off plan. Six unsuppressed Checkov findings keep the security gate **RED**; no Phase 2 workload exceptions have been accepted. Later data/reporting phases remain planned.
 
-## Business value
+## Intended business value
 
 | Need | Platform outcome |
 | --- | --- |
@@ -17,7 +17,7 @@ An end-to-end reference implementation of a secure, observable sales intelligenc
 | Reliable operation | Azure Monitor alerts, runbooks, failure drills and measured recovery |
 | Clear executive insights | Azure AI-generated summary references real SQL KPI values, timestamps and quality caveats |
 
-## Architecture
+## Planned end-to-end architecture
 
 ```mermaid
 flowchart TD
@@ -39,16 +39,16 @@ flowchart TD
     AKS[Short-lived AKS Job + Workload Identity] -.-> EH
 ```
 
-The platform uses **Event Hubs Capture** for raw ingestion, **ADF** for controlled data transformation, **Synapse serverless SQL** for lake queries, **Azure SQL** for application-ready KPI serving, **Azure Monitor** for reliability signals, and **Microsoft Sentinel** for security analytics. The AKS producer exercise demonstrates Kubernetes workload identity with the same synthetic event contract. Each choice connects to an operational or business requirement; see [architecture decisions](docs/decisions/0001-integrated-platform.md).
+The design uses **Event Hubs Capture** for raw ingestion, **ADF** for controlled data transformation, **Synapse serverless SQL** for lake queries, **Azure SQL** for application-ready KPI serving, **Azure Monitor** for reliability signals, and **Microsoft Sentinel** for security analytics. A later AKS producer exercise will use the same synthetic event contract. See the [integrated architecture decision](docs/decisions/0001-integrated-platform.md) and [Phase 1 foundation decision](docs/decisions/0002-phase-01-foundation.md).
 
-The ingestion layer handles events promptly, while Capture, ADF and downstream reporting run in stages. Report freshness is measured and exposed.
+Capture, ADF and downstream reporting introduce staged latency. Later verification must measure and expose report freshness.
 
 ## Delivery roadmap
 
 | Phase | Demonstrable milestone | Status |
 | --- | --- | --- |
-| 1 | Secure Terraform baseline, CI security gates and Sentinel activity ingestion | Planned |
-| 2 | Bounded event batch successfully captured as Bronze Avro; AKS producer exercise | Planned |
+| 1 | Terraform baseline, CI security gates and Sentinel activity ingestion | Closed for bounded lab acceptance; residual limitations recorded |
+| 2 | Bounded event batch successfully captured as Bronze Avro; AKS producer exercise | Implemented / locally tested; Azure deployment and Capture unverified; security RED |
 | 3 | Auditable data-quality pipeline to Silver Parquet | Planned |
 | 4 | Verified Gold-to-Azure-SQL KPI serving and Azure governance | Planned |
 | 5 | Executive AI brief grounded in a verified SQL snapshot | Planned |
@@ -61,13 +61,16 @@ Milestones become **Verified** only when reproducible commands, sanitized eviden
 - [System architecture and data flow](docs/architecture/OVERVIEW.md)
 - [Event, KPI and provenance contracts](docs/architecture/DATA_CONTRACT.md)
 - [Architecture decision records](docs/decisions/0001-integrated-platform.md)
-- [Recruiter-friendly project walkthrough](docs/PROJECT_WALKTHROUGH.md)
+- [Technical project walkthrough](docs/PROJECT_WALKTHROUGH.md)
+- [Phase 1 setup, trust boundaries and approval gates](docs/PHASE_01.md)
+- [Current cross-device handoff](HANDOFF.md) and [Codex Cloud development](docs/development/CODEX_CLOUD.md)
+- [Dependency integrity review and execution limits](docs/security/DEPENDENCY_INTEGRITY.md)
 - [Runbooks](docs/runbooks/) and [phase evidence](evidence/README.md) as they are added
 
 ## Reproducing the implementation
 
-The repository is organized for Terraform-based provisioning and reproducible testing. Setup commands, Azure prerequisites, and phase-specific deployment steps will be recorded with the corresponding implemented code. Cloud writes remain approval-gated; time-boxed test sessions include measured cost and teardown evidence.
+Start with the [handoff](HANDOFF.md) for current scope and the [development guide](docs/development/CODEX_CLOUD.md) for local checks. [Phase 1](docs/PHASE_01.md) describes root ownership and approval gates; its [acceptance report](evidence/phase-01/ACCEPTANCE.md) supersedes older pending status text. The initial lab uses GitHub-hosted runners and an authenticated public Azure Blob state endpoint, with Entra/OIDC, disabled shared-key and anonymous access, scoped RBAC, blob versioning and soft delete. This accepts public network reachability to keep runner operations small; it does not provide private network isolation. Production alternatives require a separately designed controlled-runner and private-endpoint topology.
 
-## Documentation and origins
+State bootstrap defaults to LRS and Microsoft-managed encryption, with Blob auditing in a separate administrative workspace. LRS keeps the initial lab less costly but provides no zone or regional resilience. ZRS or GZRS redundancy and customer-managed encryption are independent opt-in choices with additional approval, cost and recovery requirements. Retained state, versions and audit logs still incur costs; see the [bootstrap profiles and limitations](infra/bootstrap-state/README.md).
 
-The initial six-phase sales analytics concept was inspired by the *Real-Time Sales Intelligence Platform* learning guide by Jhante Charles. This project extends the design into integrated cloud platform engineering, security automation and operations, with original implementation work, tests and demonstrations documented as they are created. Synthetic data is used throughout.
+Local code and passing local tests do not authorize cloud writes. Deployment, subscription diagnostics, Sentinel activation, GitHub settings, live tests, cleanup and publication each retain separate human approval gates. Manual [plan](.github/workflows/terraform-plan.yml) and [apply](.github/workflows/terraform-apply.yml) workflows exist; their production enable flags remained false at the last recorded verification. No production Terraform plan/apply through OIDC is claimed. Draft publication does not authorize merge or Phase 2 deployment.

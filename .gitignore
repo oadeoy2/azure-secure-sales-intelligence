@@ -3,6 +3,14 @@
 **/*.tfstate
 **/*.tfstate.*
 *.tfplan
+*.tfplan.*
+*.plan
+*.plan.json
+**/terraform.tfstate.d/
+**/backend.hcl
+**/backend.*.hcl
+!**/backend.hcl.example
+!**/backend.*.hcl.example
 *.tfvars
 *.tfvars.json
 !*.tfvars.example
@@ -12,8 +20,15 @@ crash.log
 !.env.example
 *.pem
 *.pfx
+*.p12
+*.p8
+*.jks
 *.key
 .azure/
+.aws/
+.terraform.d/
+.terraformrc
+terraform.rc
 
 # Local, private coaching, notes, recording and publication drafts
 .private/

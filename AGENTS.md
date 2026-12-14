@@ -35,7 +35,7 @@ The primary Codex agent is coordinator. Use the agent definitions under `.codex/
 3. Assign independent technical review; report severity and file/line for actionable findings.
 4. Present review and deployment approval requests separately. Only the human lead decides architecture, cost, cloud writes, branch push/merge and external publication.
 5. After expressly approved live validation, record sanitized results with timestamps, cost, recovery/incident evidence and cleanup status.
-6. Ask the `architecture_mentor` for a design debrief; ask the `technical_publisher` to update public docs from verified evidence only.
+6. Run `architecture_mentor` milestone teaching alongside approved implementation using the parallel learning contract in `docs/agents/WORKFLOW.md`. Keep lessons and the phase/topic/component index in ignored `.private/learning/`; routine lessons do not wait for participation. Preserve material architecture, security, cost and deployment gates. Ask the `technical_publisher` to update public docs from verified evidence only.
 
 Every change must be reviewed by an agent other than its author. Model reviews supplement deterministic checks and the human merge decision. Repository branch rulesets and CI must be separately configured.
 

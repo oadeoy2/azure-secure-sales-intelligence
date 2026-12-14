@@ -1,0 +1,12 @@
+subscription_id              = "00000000-0000-0000-0000-000000000000"
+location                     = "eastus2"
+lab_resource_group_name      = "rg-sales-lab"
+identity_resource_group_name = "rg-sales-identity-lab"
+lab_state_container_id       = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-sales-state-lab/providers/Microsoft.Storage/storageAccounts/replacesalesstateunique/blobServices/default/containers/lab-state"
+# Replace with actual verified claims. New repositories may use immutable ID subjects.
+plan_oidc_subject   = "REPLACE_WITH_VERIFIED_PLAN_ENVIRONMENT_SUBJECT"
+deploy_oidc_subject = "REPLACE_WITH_VERIFIED_DEPLOY_ENVIRONMENT_SUBJECT"
+tags = {
+  environment = "lab"
+  project     = "sales-intelligence"
+}

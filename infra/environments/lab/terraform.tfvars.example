@@ -1,0 +1,9 @@
+subscription_id     = "00000000-0000-0000-0000-000000000000"
+resource_group_name = "rg-sales-lab"
+workspace_name      = "law-sales-lab"
+daily_quota_gb      = 0.1
+retention_in_days   = 30
+tags = {
+  environment = "lab"
+  project     = "sales-intelligence"
+}

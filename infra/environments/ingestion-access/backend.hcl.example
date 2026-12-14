@@ -1,0 +1,7 @@
+# Private copies must use the same verified existing state account and grants.
+# Never use the routine container/key for this privileged root.
+resource_group_name  = "rg-state-example"
+storage_account_name = "stateexample001"
+subscription_id      = "00000000-0000-0000-0000-000000000000"
+tenant_id            = "00000000-0000-0000-0000-000000000001"
+# container_name=admin-state and key=ingestion-access.tfstate fixed in main.tf.
