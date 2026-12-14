@@ -1,0 +1,9 @@
+# Optional overrides applied together with a complete base variable file.
+# Replication and key custody are independent: LRS/ZRS/GZRS each support CMK on/off.
+storage_replication_type = "GZRS"
+enable_cmk              = true
+key_vault_name          = "replace-sales-state-kv"
+# Documentation-only address; replace with approved fixed administrator egress.
+bootstrap_admin_ipv4_cidrs = ["192.0.2.10/32"]
+# Replace at deployment approval; must exceed plan time by more than 30 days.
+key_expiration_utc = "2027-02-01T00:00:00Z"

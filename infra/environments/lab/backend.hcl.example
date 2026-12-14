@@ -1,0 +1,7 @@
+storage_account_name = "replacesalesstateunique"
+container_name       = "lab-state"
+key                  = "lab.tfstate"
+use_azuread_auth     = true
+use_oidc            = true
+# Client/tenant/subscription IDs and OIDC requests come from environment variables.
+# Native blob leases provide locking. Never use -lock=false to bypass contention.

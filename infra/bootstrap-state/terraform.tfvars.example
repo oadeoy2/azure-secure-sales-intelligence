@@ -1,0 +1,12 @@
+subscription_id      = "00000000-0000-0000-0000-000000000000"
+location             = "eastus2"
+resource_group_name  = "rg-sales-state-lab"
+storage_account_name = "replacesalesstateunique"
+audit_workspace_name = "law-sales-state-audit"
+audit_daily_quota_gb = 0.1
+storage_replication_type = "LRS"
+enable_cmk = false
+tags = {
+  environment = "lab"
+  project     = "sales-intelligence"
+}

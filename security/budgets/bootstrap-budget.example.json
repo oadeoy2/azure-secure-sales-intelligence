@@ -1,0 +1,52 @@
+{
+  "properties": {
+    "category": "Cost",
+    "amount": 75,
+    "timeGrain": "Monthly",
+    "timePeriod": {
+      "startDate": "2026-11-01T00:00:00Z",
+      "endDate": "2026-12-01T00:00:00Z"
+    },
+    "filter": {
+      "dimensions": {
+        "name": "ResourceGroupName",
+        "operator": "In",
+        "values": ["rg-sales-state-lab"]
+      }
+    },
+    "notifications": {
+      "Actual_50_Percent": {
+        "enabled": true,
+        "operator": "GreaterThanOrEqualTo",
+        "threshold": 50,
+        "thresholdType": "Actual",
+        "contactEmails": ["<LEAD_ARCHITECT_EMAIL>"],
+        "locale": "en-us"
+      },
+      "Actual_80_Percent": {
+        "enabled": true,
+        "operator": "GreaterThanOrEqualTo",
+        "threshold": 80,
+        "thresholdType": "Actual",
+        "contactEmails": ["<LEAD_ARCHITECT_EMAIL>"],
+        "locale": "en-us"
+      },
+      "Actual_100_Percent": {
+        "enabled": true,
+        "operator": "GreaterThanOrEqualTo",
+        "threshold": 100,
+        "thresholdType": "Actual",
+        "contactEmails": ["<LEAD_ARCHITECT_EMAIL>"],
+        "locale": "en-us"
+      },
+      "Forecast_100_Percent": {
+        "enabled": true,
+        "operator": "GreaterThanOrEqualTo",
+        "threshold": 100,
+        "thresholdType": "Forecasted",
+        "contactEmails": ["<LEAD_ARCHITECT_EMAIL>"],
+        "locale": "en-us"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+storage_account_name = "replacesalesstateunique"
+container_name       = "admin-state"
+key                  = "bootstrap-access.tfstate"
+use_azuread_auth     = true
+# Human administrator Azure CLI authentication; never routine CI credentials.
+use_cli = true

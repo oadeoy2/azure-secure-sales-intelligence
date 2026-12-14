@@ -53,3 +53,51 @@ Modern Blob diagnostics are documented by Microsoft at
 https://learn.microsoft.com/en-us/azure/storage/common/secure-storage . The
 legacy resource requires a storage key:
 https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/log_analytics_storage_insights .
+
+## Phase 2 ingestion: proposed scoped dispositions, not suppressions
+
+Review recorded November 30, 2026. The new workload module does not inherit any
+bootstrap exception. Focused Checkov 3.2.495 on `infra/modules/ingestion` returned
+**13 passed, 6 failed, 0 skipped, 0 parsing errors** across nine resources.
+No inline skips were added. The security scanner gate has **not passed** for
+this module. These are proposed local-profile dispositions requiring Lead
+Architect acceptance before deployment, not six newly approved exceptions.
+
+- `azurerm_storage_account.bronze`, `CKV_AZURE_59`: the proposed lab uses a public endpoint with default-deny firewall and explicitly reviewed fixed IPv4 rules. Anonymous Blob access, shared keys and local users are disabled; Entra authorization remains required. Storage's AzureServices exception supports Capture's documented trusted-service path and is broader than a private endpoint. Public reachability and the actual runtime/service network path require predeployment acceptance and live verification. This is not the accepted state-endpoint exception.
+- `azurerm_storage_account.bronze`, `CKV2_AZURE_33`: private endpoints and their connected runtime/DNS are absent from the proposed lab scope. The fixed-IP public profile needs an explicit workload-network decision; a local plan does not approve it or prove connectivity. Reassess for production or any runtime change.
+- `azurerm_storage_account.bronze`, `CKV_AZURE_33`: the workload is HNS/Blob Bronze storage with no Queue Storage workload. Queue request logging is therefore proposed as inapplicable, not a Blob-audit waiver. Reassess if queues are introduced; do not enable shared keys to satisfy legacy logging checks.
+- `azurerm_storage_account.bronze`, `CKV_AZURE_206`: the proposed short-lived synthetic/replayable Bronze profile uses LRS. It provides neither zone nor regional resilience. Accepting LRS for Terraform state does not automatically accept it for workload data. The human must review workload retention/replay/loss exposure and cost before deployment; no measured recovery or resilience improvement is claimed.
+- `azurerm_storage_account.bronze`, `CKV2_AZURE_1`: the proposed lab uses Microsoft-managed encryption at rest rather than customer-managed keys. Synthetic data and a short bounded workload do not themselves establish that key-custody requirements are met. Explicit workload-profile acceptance is needed; no unencrypted-storage or enterprise-compliance claim follows from this scanner result.
+- `azurerm_storage_container.bronze`, `CKV2_AZURE_21`: source review confirms a modern, unconditional diagnostic setting targets the Bronze account's `/blobServices/default`, routes StorageRead/StorageWrite/StorageDelete to the supplied workspace with Dedicated destination type, and keeps the container on that same account. Checkov's legacy graph requires `azurerm_log_analytics_storage_insights` and does not recognize that configuration. This is a proposed compatibility disposition, not permission to omit logs. The new mandatory `security/tests/ingestion_audit_control.py` covers parsed account/service/container references, exact enabled categories, destination, unconditional enablement and Entra-only storage, and is called by the security harness. Its valid source and **25 broken mutations** were independently checked successfully. This closes the local semantic-control gap, but does not activate an inline skip or approve a scanner exception. The bootstrap-only control is not cited as Bronze coverage.
+
+Existing mocked Terraform tests and provider validation establish local
+configuration/schema behavior only. Tests should independently assert the
+specific Blob audit target, category set and Dedicated destination before the
+local implementation review is complete. They do not prove live log arrival,
+role propagation, firewall behavior, retention, billing or recovery. Preserve
+the six failures in evidence until the scoped approval/replacement work is
+actually completed; do not label the module scanner-clean or compliant.
+
+### Investigation references and classification
+
+The pinned Checkov source confirms that CKV_AZURE_59 requires public network
+access false, CKV2_AZURE_33 requires a private endpoint connection, and
+CKV2_AZURE_1 requires a customer-managed-key resource/block. These are genuine
+differences from that scanner baseline, not claims that public reachability,
+private networking and key custody are interchangeable. CKV_AZURE_206 accepts
+only GRS/RAGRS/GZRS/RAGZRS, so switching to ZRS would still fail that specific
+rule. CKV_AZURE_33 checks Queue logging for Storage/StorageV2 accounts without
+establishing whether the workload uses queues. CKV2_AZURE_21 checks the legacy
+Storage Insights graph rather than modern diagnostic settings. None of this
+source inspection changes the failed scan result or authorizes suppression.
+
+[Microsoft IP-rule guidance](https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security-ip-address-range)
+documents selected public-IP access with a deny-default firewall; that remains
+distinct from a private endpoint. [Storage redundancy guidance](https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy)
+describes LRS as datacenter-local and recommends ZRS for Data Lake workloads.
+[Storage encryption guidance](https://learn.microsoft.com/en-us/azure/storage/common/storage-service-encryption)
+documents default Microsoft-managed encryption and optional customer key
+management. [Blob monitoring guidance](https://learn.microsoft.com/en-us/azure/storage/blobs/monitor-blob-storage)
+documents modern diagnostic collection. These support the proposed
+classifications and future design choice; they do not establish tested Azure
+behavior or approval of this workload profile.

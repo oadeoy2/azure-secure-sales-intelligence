@@ -12,6 +12,7 @@ import tempfile
 from blob_audit_control import validate_with_mutations
 from state_profile_control import validate_with_mutations as validate_profiles
 from test_cmk_expiry_preflight import run_frozen_clock_tests
+from ingestion_audit_control import validate_with_mutations as validate_ingestion_audit
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKOV_VERSION = "3.2.495"
@@ -46,6 +47,8 @@ def main() -> int:
         raise RuntimeError("Unexpected Gitleaks version")
     mutations = validate_with_mutations(ROOT / "infra/bootstrap-state")
     print(f"PASS: modern state Blob audit control; {mutations} broken mutations rejected", flush=True)
+    ingestion_mutations = validate_ingestion_audit(ROOT / "infra/modules/ingestion")
+    print(f"PASS: Bronze audit source guard; {ingestion_mutations} broken mutations rejected; no scanner suppression", flush=True)
     profile_mutations = validate_profiles(ROOT / "infra/bootstrap-state")
     print(f"PASS: independent state profile source guards; {profile_mutations} broken mutations rejected", flush=True)
     expiry_tests = run_frozen_clock_tests()

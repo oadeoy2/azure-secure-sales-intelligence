@@ -1,0 +1,15 @@
+# Phase 1 cost and cleanup
+
+Status: planned cloud procedure. No resources or charges have been verified.
+
+Before deployment, approve a numeric budget and session deadline, identify the responsible operator and enumerate bootstrap, administration and lab resources. Review region-specific storage, workspace retention, runner and any enabled service charges. AzureActivity has documented free ingestion treatment, but other tables, retention and supporting services may cost money. Budget alerts and ingestion quotas do not guarantee a spending stop. Avoid commitment tiers and paid connectors in this bounded lab.
+
+The default profile is LRS with Microsoft-managed encryption and a separate 90-day Blob audit workspace. It avoids optional CMK resources and geo-replication costs, but retained state, blob versions, storage transactions and audit ingestion/retention still cost money. LRS provides no zone or regional resilience. Redundancy and optional CMK are independent choices: ZRS/GZRS add storage costs, GZRS adds residency/replication review, and CMK adds Key Vault operations/rotation plus vault diagnostics. Estimate the selected profile separately from free AzureActivity ingestion; no estimate is an observed bill.
+
+At the deadline, stop new deployments, record accrued cost with its observation time and billing delay, and request approval for the exact cleanup plan. Remove workload resources before shared supporting infrastructure. Subscription diagnostic settings and policy assignments live outside the lab resource group and need explicit retain/remove decisions. Check existing settings before changing anything; preserve unrelated diagnostics.
+
+Retain state and its recovery mechanism until every managed resource and external dependency is accounted for. Do not delete the backend account, role assignments or federated identity while another root still needs them. Review remaining blob versions, soft-delete retention, Log Analytics recoverable/retained data and any outstanding runner artifacts. Removing a resource group alone is not proof of zero ongoing exposure.
+
+Every profile retains protected state and audit dependencies. If CMK has been deployed, retain its vault/key versions, encryption identity/grants and vault diagnostics while recovery may require them. Purge protection and soft deletion can prevent immediate vault cleanup. Changing CMK from enabled to disabled after deployment is an encryption/state migration, not a routine toggle: `prevent_destroy` may deliberately block removal. Obtain a reviewed migration and recovery plan rather than bypassing protections. Record retained resources and their continuing costs; retire key material only after approved dependency inventory and restore checks.
+
+Record each resource as removed, intentionally retained or blocked, with owner, UTC timestamp, verification method and continuing cost expectation. Separate estimated/accrued cost from finalized billing. Reconcile finalized charges after billing catches up; never present a delayed zero estimate as measured zero cost. Sanitize identifiers and review evidence before committing or publishing.

@@ -1,0 +1,10 @@
+// Replace with the approved lab RG name; never publish raw caller/resource IDs.
+let LabResourceGroup = "REPLACE_WITH_LAB_RESOURCE_GROUP";
+AzureActivity
+| where TimeGenerated > ago(24h)
+| where ResourceGroup =~ LabResourceGroup
+| where CategoryValue =~ "Administrative"
+| extend IngestionDelaySeconds = datetime_diff('second', ingestion_time(), TimeGenerated)
+| project TimeGenerated, OperationNameValue, ActivityStatusValue,
+    CorrelationId, Caller, ResourceId, IngestionDelaySeconds
+| order by TimeGenerated desc
