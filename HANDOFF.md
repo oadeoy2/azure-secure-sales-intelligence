@@ -68,7 +68,21 @@ only binary artifacts from `scripts/producer/requirements-linux.lock` using
 `--require-hashes`; use the separate Windows lock on Windows. Exact commands are
 in [setup](docs/development/CODEX_CLOUD.md). The 18 Linux artifact hashes were
 reviewed independently; Windows execution does not establish Linux execution.
-The credentialless PR `producer-linux` job is the Linux runtime verification.
+The credentialless PR `producer-linux` job supplies Linux runtime verification.
+
+**Observed Linux CI:** on December 13, 2026 (December 14 UTC),
+[draft PR #3](https://github.com/oadeoy2/azure-secure-sales-intelligence/pull/3)
+revision `d4927e0` passed Ubuntu 24.04/Python 3.12.10 producer/Capture tests
+**30 + 22**, dependency compatibility, 12-directory Terraform validation and
+**11 + 6 + 8** mocked plans. The hash-locked scanner installation and its
+offline/semantic checks ran, but the required Checkov baseline returned exit 1.
+Exact Linux finding counts were not emitted by the harness; the six named
+findings below come from the directly observed local scan. See the
+[dated run links](evidence/development/cross-device-readiness.md) and current PR
+checks. This verifies Linux GitHub Actions execution, not an actual Codex Cloud
+environment or an Azure operation. Reviewed Terraform, provider and locked
+Python package versions stayed unchanged; an initial incompatible
+`ubuntu-latest` label was pinned to Ubuntu 24.04.
 
 After verified tooling setup:
 

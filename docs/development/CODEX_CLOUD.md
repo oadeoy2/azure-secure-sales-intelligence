@@ -89,8 +89,9 @@ another platform. The reviewed [Security Linux lock](../../security/requirements
 preserves Checkov 3.2.495 and its 94-package closure with selected wheel hashes.
 It prepares a bounded scanner installation rather than permitting new
 transitive resolution or upgrades. Its artifact and dependency audit is recorded
-in the [integrity review](../security/DEPENDENCY_INTEGRITY.md); Linux installation
-and runtime results remain pending actual CI execution. Install it only during
+in the [integrity review](../security/DEPENDENCY_INTEGRITY.md). Linux installation
+and scanner execution subsequently completed in the bounded CI run recorded
+below; the required baseline remains red. Install it only during
 an approved setup step, with `--require-hashes --only-binary=:all:`. Do not use
 one shared Python environment for the independently reviewed scanner and
 producer locks; separate environments avoid silently replacing each other's
@@ -257,9 +258,27 @@ These tests use fake SDK transports and synthetic local Avro archives. They do
 not establish live Entra permissions, sends, actual Capture arrival, throughput,
 latency or recovery. Live `send --enable-live` and
 `verify-capture --enable-live-read` remain separately gated operations.
-Linux runtime results are **NOT RUN in this handoff** until an actual Linux
-runner records the commands and outcomes. A prepared lock or a Windows test
-result does not change that status.
+**Linux CI verified December 13, 2026:** on Ubuntu 24.04, PR 3 revision
+`6b22147` passed `pip check` and all 52 producer/Capture tests. Its Terraform
+validation passed 12 isolated directories, 11 bootstrap mocks, six ingestion
+mocks and eight access mocks. See the
+[validation run](https://github.com/oadeoy2/azure-secure-sales-intelligence/actions/runs/49205010566)
+and [cross-device evidence](../../evidence/development/cross-device-readiness.md).
+These results apply to that revision, not every subsequent PR head.
+
+This establishes Linux CI execution, **not a verified Codex Cloud environment**.
+No Codex Cloud environment has been created or tested. The separate Security
+job initially selected Ubuntu 26.04 through `ubuntu-latest` and stopped before
+installation because Python 3.12.10 was unavailable. After the reviewed Ubuntu
+24.04 pin, revision `d4927e0` completed Python 3.12.10 setup, the 94-package
+hash-locked installation, offline controls and Gitleaks. Its
+[Security job](https://github.com/oadeoy2/azure-secure-sales-intelligence/actions/runs/49205305402/job/151372089590)
+then reached the Checkov baseline, which returned exit 1: the required Security
+check remains **red**. The corresponding
+[validation run](https://github.com/oadeoy2/azure-secure-sales-intelligence/actions/runs/49205305410)
+passed Terraform and producer jobs. See the cross-device evidence for the
+recorded results; Linux execution does not resolve the six policy findings or
+establish a clean scanner baseline.
 
 ## Return a useful handoff
 

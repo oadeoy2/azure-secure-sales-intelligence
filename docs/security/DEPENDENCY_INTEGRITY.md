@@ -52,8 +52,16 @@ every selected version, lock digest, downloaded wheel digest/length and retained
 official PyPI artifact record: all 94 matched. The Data specialist's independent
 wheel-METADATA audit reports 516 marker/extra dependency edges evaluated for the
 Linux target and a complete closure. This prepares the fix for the former
-unbounded transitive-resolution gap; Linux installation/runtime success remains
-pending CI. No package safety, vulnerability-free status or universal-platform
+unbounded transitive-resolution gap. Linux CI run `49205305402`, Security job
+`151372089590`, subsequently installed the hash-locked closure successfully and
+executed the offline identity/workflow tests, semantic controls, scanner canaries
+and Gitleaks stages. The required Security job failed when the full Checkov
+baseline returned exit 1. Its logs do not establish Linux finding counts; the
+27 passed / six failed / nine skipped report remains the separate local Windows
+result. The Linux validation and producer jobs passed in run `49205305410`.
+See the [cross-device evidence record](../../evidence/development/cross-device-readiness.md)
+for runner-setup history and exact outcome limits. No package safety,
+vulnerability-free status or universal-platform
 support follows from a complete hash lock. Do not remove hash enforcement or
 fall back to source builds if installation fails.
 
