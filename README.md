@@ -1,73 +1,82 @@
 # Azure Secure Sales Intelligence Platform
 
-**Azure | Terraform | DevSecOps | Microsoft Sentinel | Observability | Data Engineering | AI**
+**Azure · Terraform · Cloud Networking · Identity · DevSecOps · Microsoft Sentinel · Observability · Data Engineering**
 
-An end-to-end reference implementation of a secure, observable sales intelligence platform. Synthetic sales events travel through governed ingestion, data-quality controls, lake analytics, and a small SQL serving layer to generate evidence-grounded business reports. Infrastructure, access, policy, detection, and operations are managed as one platform.
+An Azure cloud platform for governed sales intelligence, secure infrastructure delivery, operational monitoring, and security response. The system carries synthetic sales events through controlled ingestion, data-quality processing, lake analytics, SQL serving, and evidence-grounded reporting.
 
-> **Current status: architecture and Codex engineering scaffold.** Each capability will be marked implemented and verified only after its code and deployment evidence are available. No cloud deployment is represented as complete yet.
+Infrastructure, network boundaries, identity, policy, detection, observability, and data services are managed as one platform rather than as disconnected components.
 
-## Business value
+## Platform outcomes
 
-| Need | Platform outcome |
+| Operational need | Platform capability |
 | --- | --- |
-| Trustworthy sales reporting | Validated sales KPIs by region, channel, and time window; data quality and freshness are visible |
-| Repeatable delivery | Terraform modules and GitHub Actions with OIDC-based Azure authentication |
-| Risk reduction | Least-privilege identity, Checkov/Gitleaks, Azure Policy and Defender for Cloud posture checks |
-| Security response | Microsoft Sentinel detects controlled configuration changes and supports incident triage and a reviewed correction |
-| Reliable operation | Azure Monitor alerts, runbooks, failure drills and measured recovery |
-| Clear executive insights | Azure AI-generated summary references real SQL KPI values, timestamps and quality caveats |
+| Repeatable infrastructure delivery | Terraform modules, remote state, protected environments, reviewed plans, and GitHub Actions with OIDC |
+| Network and identity control | Private connectivity, managed identities, Entra ID, scoped RBAC, Key Vault, and workload identity |
+| Trustworthy sales reporting | Traceable Bronze, Silver, Gold, and Azure SQL data layers with quality and freshness controls |
+| Security posture and response | Azure Policy, Defender for Cloud posture checks, Sentinel analytics, incident triage, and reviewed correction |
+| Reliable operation | Azure Monitor, Log Analytics, workbooks, alerts, runbooks, failure recovery, and cost controls |
+| Governed executive insight | AI-generated summaries grounded in current SQL KPI values, timestamps, and quality disclosures |
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    P[Python synthetic sales producer] --> EH[Azure Event Hubs + Capture]
-    EH --> B[ADLS Gen2 Bronze / Avro]
-    B --> ADF[Azure Data Factory + quality validation]
-    ADF --> S[ADLS Gen2 Silver / Parquet]
-    S --> SYN[Synapse serverless SQL / Gold KPIs]
-    SYN --> SQL[Azure SQL / KPI serving]
-    SQL --> AI[Grounded AI executive report]
-    C[GitHub Actions + OIDC + Terraform] -.-> EH
-    C -.-> ADF
-    C -.-> SQL
-    GOV[Azure Policy + Defender for Cloud] -.-> C
-    MON[Azure Monitor + Log Analytics] -.-> EH
+    P[Python sales-event producer] --> EH[Azure Event Hubs and Capture]
+    EH --> B[ADLS Gen2 Bronze]
+    B --> ADF[Azure Data Factory and quality controls]
+    ADF --> S[ADLS Gen2 Silver]
+    S --> SYN[Synapse serverless SQL and Gold KPIs]
+    SYN --> SQL[Azure SQL KPI serving]
+    SQL --> AI[Grounded executive reporting]
+    CICD[GitHub Actions, OIDC, and Terraform] -.-> EH
+    CICD -.-> ADF
+    CICD -.-> SQL
+    GOV[Entra ID, Policy, and Defender] -.-> CICD
+    MON[Azure Monitor and Log Analytics] -.-> EH
     MON -.-> ADF
     MON -.-> SQL
-    MON --> SIEM[Microsoft Sentinel + response workflow]
-    AKS[Short-lived AKS Job + Workload Identity] -.-> EH
+    MON --> SIEM[Microsoft Sentinel]
+    AKS[AKS workload identity] -.-> EH
 ```
 
-The platform uses **Event Hubs Capture** for raw ingestion, **ADF** for controlled data transformation, **Synapse serverless SQL** for lake queries, **Azure SQL** for application-ready KPI serving, **Azure Monitor** for reliability signals, and **Microsoft Sentinel** for security analytics. The AKS producer exercise demonstrates Kubernetes workload identity with the same synthetic event contract. Each choice connects to an operational or business requirement; see [architecture decisions](docs/decisions/0001-integrated-platform.md).
+The platform uses Event Hubs Capture for durable ingestion, ADF for controlled transformation, Synapse serverless SQL for analytical queries, Azure SQL for application-ready KPI serving, Azure Monitor for operational signals, and Microsoft Sentinel for security analytics. AKS supplies a containerized producer path using workload identity and the same governed event contract.
 
-The ingestion layer handles events promptly, while Capture, ADF and downstream reporting run in stages. Report freshness is measured and exposed.
+## Engineering domains
 
-## Delivery roadmap
+- **Cloud infrastructure:** resource groups, remote state, Terraform composition, naming, tagging, budgets, and lifecycle controls
+- **Networking:** private endpoints, service connectivity, controlled public access, DNS, and environment boundaries
+- **Identity and security:** Entra ID, managed identity, OIDC federation, RBAC, Key Vault, policy, posture management, and security analytics
+- **Data platform:** Event Hubs, ADLS, ADF, Synapse serverless SQL, Azure SQL, contracts, lineage, and data-quality controls
+- **Operations:** Azure Monitor, Log Analytics, workbooks, alerts, runbooks, failure drills, recovery, and measured cost
+- **Container integration:** short-lived AKS workloads using federated workload identity
 
-| Phase | Demonstrable milestone | Status |
-| --- | --- | --- |
-| 1 | Secure Terraform baseline, CI security gates and Sentinel activity ingestion | Planned |
-| 2 | Bounded event batch successfully captured as Bronze Avro; AKS producer exercise | Planned |
-| 3 | Auditable data-quality pipeline to Silver Parquet | Planned |
-| 4 | Verified Gold-to-Azure-SQL KPI serving and Azure governance | Planned |
-| 5 | Executive AI brief grounded in a verified SQL snapshot | Planned |
-| 6 | Operational workbook, actual Sentinel test incident, response and end-to-end demo | Planned |
+## Delivery state
 
-Milestones become **Verified** only when reproducible commands, sanitized evidence and measured cloud outcomes support the claim. Progress and known limitations are tracked in [PLANS.md](PLANS.md) and [evidence/](evidence/README.md).
+| Capability | State |
+| --- | --- |
+| Secure Terraform state foundation and retention profiles | Implemented in code; controlled Azure validation governs completion |
+| GitHub OIDC plan and apply boundaries | Implemented with security tests and protected-environment controls |
+| Security and policy validation harness | Implemented locally with secure and intentionally insecure fixtures |
+| Azure Monitor and Log Analytics module | Implemented in Terraform |
+| Event ingestion and Bronze capture | Planned delivery stage |
+| Data-quality processing and Silver layer | Planned delivery stage |
+| Gold analytics and Azure SQL serving | Planned delivery stage |
+| Sentinel incident workflow and executive reporting | Planned delivery stage |
 
-## Explore the engineering work
+A capability is marked verified only when reproducible commands, sanitized Azure evidence, observed timestamps, measured cost, and cleanup status support the claim.
+
+## Engineering documentation
 
 - [System architecture and data flow](docs/architecture/OVERVIEW.md)
-- [Event, KPI and provenance contracts](docs/architecture/DATA_CONTRACT.md)
+- [Event, KPI, and provenance contracts](docs/architecture/DATA_CONTRACT.md)
 - [Architecture decision records](docs/decisions/0001-integrated-platform.md)
-- [Recruiter-friendly project walkthrough](docs/PROJECT_WALKTHROUGH.md)
-- [Runbooks](docs/runbooks/) and [phase evidence](evidence/README.md) as they are added
+- [Platform capability and evidence record](docs/PLATFORM_CAPABILITIES.md)
+- [Delivery roadmap](PLANS.md)
+- [Runbooks](docs/runbooks/)
+- [Verification evidence](evidence/README.md)
 
-## Reproducing the implementation
+## Deployment and control boundary
 
-The repository is organized for Terraform-based provisioning and reproducible testing. Setup commands, Azure prerequisites, and phase-specific deployment steps will be recorded with the corresponding implemented code. Cloud writes remain approval-gated; time-boxed test sessions include measured cost and teardown evidence.
+Terraform planning and apply are separated through protected environments, distinct identities, reviewed artifacts, and short-lived OIDC authentication. Cloud writes remain approval-gated. Deployment sessions are bounded by cost controls, verification criteria, and teardown requirements.
 
-## Documentation and origins
-
-The initial six-phase sales analytics concept was inspired by the *Real-Time Sales Intelligence Platform* learning guide by Jhante Charles. This project extends the design into integrated cloud platform engineering, security automation and operations, with original implementation work, tests and demonstrations documented as they are created. Synthetic data is used throughout.
+Synthetic data is used throughout. No customer, payment, or production business data is stored in the repository.
