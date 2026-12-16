@@ -1,20 +1,20 @@
-# Start here: OpenAI Codex
+# Repository Engineering Workflow
 
-This is the repository entry point for the Azure Secure Sales Intelligence Platform. It is a project scaffold with agent instructions and implementation acceptance criteria. It does not represent deployed Azure infrastructure.
+This document defines the repository engineering workflow, agent responsibilities, implementation acceptance criteria, and cloud-change boundaries for the Azure Secure Sales Intelligence Platform.
 
-## 1. Prepare the repository
+## 1. Repository preparation
 
 1. Create an empty **private** GitHub repository named `azure-secure-sales-intelligence` with no generated README, license or `.gitignore`.
 2. Clone it using GitHub Desktop or `git clone`.
-3. Extract **the contents of the repository starter ZIP** into the cloned repository root so `AGENTS.md` and `.codex/` sit at the root (not inside a second nested folder).
+3. Place `AGENTS.md`, `.codex/`, `.github/`, infrastructure, security, and documentation assets at the repository root.
 4. In your terminal run `git status` and verify the dot folders `.codex/` and `.github/` are present.
 5. Review the files; commit as `chore: initialize platform architecture and codex workflow`; push the initial commit.
 
-## 2. Connect Codex
+## 2. Engineering-agent configuration
 
 Open the cloned folder in Codex CLI/app/IDE extension. The root `AGENTS.md` provides shared instructions; `.codex/config.toml` and six `.codex/agents/*.toml` files configure specialist subagents for supported Codex clients. Enable/trust the repository configuration if the client requests this. Mult-agent behavior and the ability to spawn specific roles depend on the client and its current capabilities.
 
-**First task — copy into Codex (read-only):**
+**Initial read-only coordination task:**
 
 ```text
 Act as the technical coordinator. Read AGENTS.md, README.md, PLANS.md,
@@ -32,7 +32,7 @@ Do not edit files, create cloud resources, apply/destroy Terraform,
 change GitHub settings, commit, push, merge or begin another phase.
 ```
 
-## 3. Start Phase 1 local work
+## 3. Begin scoped implementation
 
 After reviewing the readiness brief, use the scoped prompt in [`docs/agents/PHASE_01_PROMPTS.md`](docs/agents/PHASE_01_PROMPTS.md). Authorization to write and locally validate code is separate from approval to change Azure resources or GitHub configuration.
 
@@ -40,9 +40,9 @@ After reviewing the readiness brief, use the scoped prompt in [`docs/agents/PHAS
 
 Before marking a phase complete, ask `architecture_mentor` to explain the design in plain English, critique trust boundaries, test your reasoning, and compare equivalent AWS patterns. You can keep personalized practice notes in a local-only coaching kit separate from the repository.
 
-## 5. Build a credible public engineering record
+## 5. Maintain the engineering record
 
-After real verification, ask `technical_publisher` to update `README.md`, `docs/PROJECT_WALKTHROUGH.md`, relevant ADRs, and a short case study citing sanitized evidence and actual outcomes. Review every claim before release. Then change repository visibility to public only after running a sensitive-data scan and a complete documentation review.
+After real verification, ask `technical_publisher` to update `README.md`, `docs/PLATFORM_CAPABILITIES.md`, relevant ADRs, and a short case study citing sanitized evidence and actual outcomes. Review every claim before release. Then change repository visibility to public only after running a sensitive-data scan and a complete documentation review.
 
 ## Repo hygiene before each push
 

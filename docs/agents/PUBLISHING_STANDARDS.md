@@ -7,7 +7,7 @@ An engineer should understand architecture and data flow; a reviewer should find
 ## Documentation hierarchy
 
 1. `README.md`: business challenge, architecture, component choices and validation links.
-2. `docs/PROJECT_WALKTHROUGH.md`: end-to-end story with security, reliability and operating evidence.
+2. `docs/PLATFORM_CAPABILITIES.md`: end-to-end story with security, reliability and operating evidence.
 3. `docs/decisions/`: brief ADRs stating an implemented decision and its constraints.
 4. `docs/case-studies/`: single design challenge, implementation, failure/recovery and measurable impact.
 5. `evidence/`: reproducible, sanitized outputs from actual tests, with dates and resource-cost context.
